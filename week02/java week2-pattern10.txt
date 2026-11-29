@@ -1,0 +1,52 @@
+pattern 10
+Given an integer n, print a pyramid pattern of stars with n rows. Each row consists of leading spaces followed by asterisks such that the stars are centered, with the first row having 1 star and each subsequent row having 2 more stars than the previous row.
+Examples:
+
+Input: n = 4
+
+Output:
+   *
+  ***
+ *****
+*******
+
+Explanation: The pyramid has 4 rows. Row 1 has 3 leading spaces and 1 star, row 2 has 2 leading spaces and 3 stars, row 3 has 1 leading space and 5 stars, and row 4 has 0 leading spaces and 7 stars.
+
+Input: n = 5
+
+Output:
+
+    *
+   ***
+  *****
+ *******
+*********
+Explanation: The pyramid has 1 row with 0 leading spaces and 1 star.
+
+========================
+// Online C++ compiler (editor)
+// Write and run C++ online using this editor.
+
+class Pattern10 {
+    public static void main(String[] args) {
+            int n;
+
+    n=4;
+
+    for (int i = 1; i <= n; ++i) {
+        // Print leading spaces
+        for (int j = 0; j < n - i; ++j) {
+            System.out.print(' ');
+        }
+
+        // Print stars
+        for (int st = 0; st < 2 * i - 1; ++st) {
+            System.out.print('*');
+        }
+
+        System.out.print( '\n');
+    }
+
+    }
+}
+===================================

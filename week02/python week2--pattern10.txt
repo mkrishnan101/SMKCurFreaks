@@ -1,0 +1,41 @@
+pattern 10
+Given an integer n, print a pyramid pattern of stars with n rows. Each row consists of leading spaces followed by asterisks such that the stars are centered, with the first row having 1 star and each subsequent row having 2 more stars than the previous row.
+Examples:
+
+Input: n = 4
+
+Output:
+   *
+  ***
+ *****
+*******
+
+Explanation: The pyramid has 4 rows. Row 1 has 3 leading spaces and 1 star, row 2 has 2 leading spaces and 3 stars, row 3 has 1 leading space and 5 stars, and row 4 has 0 leading spaces and 7 stars.
+
+Input: n = 5
+
+Output:
+
+    *
+   ***
+  *****
+ *******
+*********
+Explanation: The pyramid has 1 row with 0 leading spaces and 1 star.
+
+========================
+# Wri=te and run Python online using this editor.
+m=5
+n = m + 1
+# for i in range(n-1,0 ,-1):
+#     print("*" * i)
+for i in range(1, n):
+        # spaces = " " * (n - i)
+        # stars = "*" * (2 * i - 1)
+        # print(spaces + stars)
+  for j in range(1,n-i+1):
+    print(" ",end="")
+  for k in range(2*i-1):
+    print("*",end="")
+  print("")
+===================================

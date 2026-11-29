@@ -1,0 +1,58 @@
+Teena is fond of patterns, but she needs your help to solve the below pattern. Given n as input, teena wants you to print the below pattern.
+
+Input Format
+
+n = 5
+
+Constraints
+
+1<=n<=100
+
+Output Format
+
+12345
+678910
+1112131415
+1617181920
+2122232425
+Sample Input 0
+
+3
+Sample Output 0
+
+123
+456
+789
+Sample Input 1
+
+2
+Sample Output 1
+
+12
+34
+==================================
+#include <cmath>
+#include <cstdio>
+#include <vector>
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+
+int main() {
+    int n,m,jj;
+    if (!(cin >> n)) {
+        return 0;
+    }
+    m=0;
+    for (int i = 1; i <= n; ++i) {
+         m++;
+         if (i == 1){
+             jj=1;
+         } else { jj= ((i-1)*n +1);}
+        for (int j = jj; j <=m*n; ++j) {
+            cout << j;
+        }
+           cout << endl;
+    }
+}

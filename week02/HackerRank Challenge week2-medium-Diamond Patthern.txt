@@ -1,0 +1,46 @@
+Rex loves diamonds and today he wants diamonds to be printed using code. He will give you a number n and you should print a diamond for him as below based on n.
+
+Input Format
+
+n = 5
+
+Constraints
+
+1<=n<=1000
+
+Output Format
+
+    *    
+   ***   
+  *****  
+ ******* 
+*********
+*********
+ ******* 
+  *****  
+   ***   
+    *
+Sample Input 0
+
+3
+Sample Output 0
+
+  *
+ ***
+*****
+*****
+ ***
+  *
+Language
+C++14
+More
+12345678910111213
+*/   
+    return 0;
+}
+
+Line: 13 Col: 1
+
+Test against custom input
+
+==========================================
