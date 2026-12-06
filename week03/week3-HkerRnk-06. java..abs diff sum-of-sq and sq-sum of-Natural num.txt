@@ -1,0 +1,38 @@
+Given an integer n, find the absolute difference between sum of the squares of first n natural numbers and square of sum of first n natural numbers.
+
+Examples:
+
+Input: n = 2
+Output: 4 
+Explanation: abs|(12 + 22) - (1 + 2)2| = 4.
+Input: n = 3
+Output: 22
+Explanation: abs|(12 + 22 + 32) - (1 + 2 + 3)2| = 22.
+============================================================
+import java.util.Scanner;
+
+class Solution {
+    long squaresDiff(int n) {
+        long total1 = 0;
+        long total2 = 0;
+        while (n > 0) {
+            total1 += n;
+            total2 += (long) n * n;
+            n--;
+        }
+        total1 *= total1;
+        return Math.abs(total1 - total2);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter a natural number 1...N: ");
+        int a = sc.nextInt();
+
+        Solution sol = new Solution();
+        System.out.println("Diff between sum of sq and squares of (sum of nat):\nNatural Number is : " + sol.squaresDiff(a));
+        sc.close();
+    }
+}

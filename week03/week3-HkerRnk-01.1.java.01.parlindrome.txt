@@ -1,0 +1,31 @@
+//Palindrome
+
+import java.util.Scanner;
+
+class Main {
+    public static void main(String[] args) {
+
+
+    int n = 987987, rev= 0;
+    int x = n;
+    while (n >0 ){
+        rev = rev * 10 + (n%10);
+        n = n/10;
+    }
+
+   if (x == rev ){
+
+	System.out.println("The number: ## " + x + "## is a palindrome" );
+   }else{
+	System.out.println("The number: ## " + x + "## is not a palindrome" );
+
+   }
+
+
+    }
+}
+//=====================
+The number: ## 1122112 ## is not a palindrome
+
+The number: ## 112211 ## is a palindrome
+=================

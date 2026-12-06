@@ -1,0 +1,44 @@
+//sum of cube series of natural numbers
+
+// Online C++ compiler (editor)
+// Write and run C++ online using this editor.
+#include <iostream>
+using namespace std;
+
+class Solution {
+  public:
+    int seriesSum1(int n) {
+        // code here
+        long sum=0;
+        while(n>0){
+            sum=(n*n*n)+sum;
+            n--;
+        }
+        return sum;
+    }
+
+    long long seriesSum2(int n) {
+        // code here
+        return pow( (n* (n + 1))/2,2);
+    }
+
+    long long sumOfSeries11(long long n) {
+        long long sum = (n * (n + 1)) / 2;
+        return sum * sum;
+    }
+};
+
+int main() {
+    Solution sol;
+    int a = 182;
+    cout << "Enter a number(1..N): ";
+    cin >> a;
+    cout << "Method:whileloop: The cube series summation from 1 to "<< a << " is: " << sol.seriesSum1(a) << '\n';
+        cout << "Method:Formula: The cube series  from 1 to "<< a << " is: " << sol.seriesSum2(a) << '\n';
+    return 0;
+}
+=======================================================
+Enter a number(1..N): 40
+Method:whileloop: The summation from 1 to 40 is: 820
+Method:Formula: The summation from 1 to 40 is: 820
+=======================================================

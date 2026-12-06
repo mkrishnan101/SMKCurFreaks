@@ -1,0 +1,45 @@
+Given a positive integer n, find the number of perfect squares that are less than n in the sample space of perfect squares. The sample space consists of all perfect squares starting from 1 (i.e., 1, 4, 9, 16, 25, …)
+
+Examples :
+
+Input: n = 9
+Output: 2
+Explanation: 1 and 4 are the only Perfect Squares less than 9. So, the Output is 2.
+Input: n = 3
+Output: 1
+Explanation: 1 is the only Perfect Square less than 3. So, the Output is 1.
+Constraints:
+
+1 ≤ n ≤ 108
+============================================================
+
+============================================================
+#include <iostream>
+#include <math.h>
+using namespace std;
+
+class Solution {
+  public:
+    int countSquares(int n) {
+        int count_ = 0;
+        for (long long i =1; i <= (int(sqrt(n)) + 1); i++){
+            if ( i * i < n){
+                count_ += 1;
+              }else{
+                break;
+              }
+        }
+          return count_;
+    }
+};
+
+
+int main() {
+    Solution sol;
+    int a = 182;
+    // cout << "Enter a number(1..N): ";
+    // cin >> a;
+    cout << "countSquares: " << sol.countSquares(a) << '\n';
+        return 0;
+}
+==============================

@@ -1,0 +1,19 @@
+#include <iostream>
+#include<math.h>
+using namespace std;
+
+int main() {
+    int n = 987987, rev= 0;
+    int x = n;
+    while (n >0 ){
+        rev = rev * 10 + (n%10);
+        n = n/10;
+    }
+    cout << "Original Number: " << x << "\n Reversed Number: " << rev;
+
+    return 0;
+}
+=================
+Original Number: 987987
+ Reversed Number: 789789
+=================

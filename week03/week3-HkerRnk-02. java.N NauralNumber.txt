@@ -1,0 +1,28 @@
+//sum of n natural numbers
+
+
+import java.util.Scanner;
+class Solution {
+    public static int seriesSum1(int n) {
+        // using  while loop
+        int sum=0;
+        while(n>0){
+            sum=n+sum;
+            n--;
+        }
+        return sum;
+    }
+    public static int seriesSum2(int n) {
+        // using formula
+        return n*(n+1)/2;
+    }
+    
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter a natural number 1...N: ");
+        int a = sc.nextInt();
+        System.out.println("Method1:While loop: sum of N Nat Num is : " + seriesSum1(a));
+        System.out.println("Method2:formula: sum of N Nat Num is : " + seriesSum2(a));
+        sc.close();
+    }
+}

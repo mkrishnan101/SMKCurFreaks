@@ -1,0 +1,12 @@
+
+n = 987987
+rev= 0
+x = n
+while (n >0 ):
+    rev = rev * 10 + (n%10)
+    n = n//10
+print(f"Original Number: {x} \n Reversed Number: {rev}")
+
+
+============================
+The number: ##  112211   is a palindrome

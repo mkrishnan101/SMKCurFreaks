@@ -1,0 +1,14 @@
+python
+===========
+
+class Solution:
+    def sumOfSeries(self,N):
+        # code here
+        sum = (N * (N + 1)) // 2;
+        return sum * sum
+
+if __name__ == "__main__":
+    sol = Solution()
+    # a = int(input("Enter first number: "))
+    a = 64
+    print(sol.sumOfSeries(a, b))

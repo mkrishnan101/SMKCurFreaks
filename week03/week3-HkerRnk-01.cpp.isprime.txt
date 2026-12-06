@@ -1,0 +1,28 @@
+CPP
+=====
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Solution {
+  public:
+    bool isPrime(int n) {
+        if (n <= 1) {
+            return false;
+        }
+
+        int counter = 0;
+        string factors = "";
+        
+
+        for (int i = 1; i <= n; ++i) {
+            if (n % i == 0) {
+                counter += 1;
+                factors += to_string(i) + " ";
+            }
+        }
+
+        return counter == 2;
+    }
+};
+

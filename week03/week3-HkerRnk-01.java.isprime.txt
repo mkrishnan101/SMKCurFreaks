@@ -1,0 +1,23 @@
+
+JAva
+============
+class Solution {
+    public boolean isPrime(int n) {
+        if (n <= 1) {
+            return false;
+        }
+
+        int counter = 0;
+        String factors = "";
+
+        for (int i = 1; i <= n; i++) {
+            if (n % i == 0) {
+                counter++;
+                factors += i + " "; // Direct String concatenation
+            }
+        }
+
+        return counter == 2;
+    }
+}
+

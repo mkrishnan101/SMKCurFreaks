@@ -1,0 +1,24 @@
+#include <iostream>
+#include<math.h>
+using namespace std;
+
+int main() {
+    int n = 1122112, rev= 0;
+    int x = n;
+    while (n >0 ){
+        rev = rev * 10 + (n%10);
+        n = n/10;
+    }
+
+    if( x == rev){
+        cout << "The number: " << x << " is a palindrome";
+    }else {
+        cout << "The number: ## " << x << " ## is not a palindrome";
+    }
+return 0;
+}
+=================
+The number: ## 1122112 ## is not a palindrome
+
+The number: ## 112211 ## is a palindrome
+=================

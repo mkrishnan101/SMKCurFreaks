@@ -1,0 +1,35 @@
+//cube series of of n natural numbers
+
+
+#include <iostream>
+using namespace std;
+
+class Solution {
+  public:
+    int seriesSum1(int n) {
+        // code here
+        long sum=0;
+        while(n>0){
+            sum=(n*n*n) +sum;
+            n--;
+        }
+        return sum;
+    }
+
+    int seriesSum2(int n) {
+        // code here
+        sum = n*(n+1)/2;
+        return sum*sum;
+    }
+};
+
+int main() {
+    Solution sol;
+    int a = 182;
+    cout << "Enter a number(1..N): ";
+    cin >> a;
+    cout << "Method:whileloop: The cube series summation from 1 to "<< a << " is: " << sol.seriesSum1(a) << '\n';
+        cout << "Method:Formula: The cube series summationsummation from 1 to "<< a << " is: " << sol.seriesSum2(a) << '\n';
+    return 0;
+}
+=======================================================

@@ -1,0 +1,41 @@
+Given an integer n, find the absolute difference between sum of the squares of first n natural numbers and square of sum of first n natural numbers.
+
+Examples:
+
+Input: n = 2
+Output: 4 
+Explanation: abs|(12 + 22) - (1 + 2)2| = 4.
+Input: n = 3
+Output: 22
+Explanation: abs|(12 + 22 + 32) - (1 + 2 + 3)2| = 22.
+============================================================
+#include <iostream>
+using namespace std;
+
+
+class Solution {
+  public:
+    long squaresDiff(int n) {
+    // code here
+    long total1=0;
+    long total2=0;
+    while(n>0){
+        total1  += n;
+    	total2  += n*n;
+         n--;
+    }
+    total1 *= total1;
+    return abs( total1-total2);
+    }
+};
+
+
+
+int main() {
+    Solution sol;
+    int a = 182;
+    cout << "Enter a number(1..N): ";
+    cin >> a;
+    cout << "Method:whileloop: \n\tThe hex series summation from 1 to "<< a << " is: " << sol.squaresDiff(a) << '\n';
+        return 0;
+}

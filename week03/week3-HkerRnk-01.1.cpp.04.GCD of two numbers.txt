@@ -1,0 +1,120 @@
+//GCD of two numbers
+
+==============================================
+
+3rd method -- optimized
+================================
+#include <iostream>
+
+class Solution {
+  public:
+    int gcd(int a, int b) {
+    if (a < 0){ a = -a;}
+    if (b < 0){ b = -b;}
+    if (a > 0 && b == 0){ return a;}
+    if (b > 0 && a == 0){ return b;}
+    if (a > 0 && a == b){ return a;}
+    
+  while (b != 0){
+    int remainder = a % b ;
+    a = b;
+    b = remainder;
+}
+return a;
+}
+};
+
+int main() {
+    Solution sol;
+    int a = 182;
+    int b = 169;
+    std::cout << sol.gcd(a, b) << '\n';
+    return 0;
+}
+
+===================================
+
+class Solution {
+  public:
+    int gcd(int a, int b) {
+        int smll=0, gcdv=1;
+        if (a > b) { smll =b;} else{smll=b;}
+        for (int i=2; i <=smll; smll++){
+            if((a%i == 0) && ( b%i ==0)){
+                gcdv = i;
+            }
+        }
+        
+        cout << "Gcd is: " << gcdv;
+        return gcdv;
+        }
+};
+
+==============================================
+2nd method -- optimized
+================================
+class Solution {
+  public:
+    int gcd(int a, int b) {
+        // code here
+         if(a ==0) return b;
+        if(b== 0) return a;
+        while(a!=b)
+        {
+            if(a>b) 
+            a = a-b;
+            if(b>a) 
+            b = b-a;
+            
+        }
+        return a;
+    }
+};
+
+
+
+
+
+=================================
+The **Euclidean algorithm** finds the greatest common divisor (GCD) of two integers by repeatedly replacing the larger number with the remainder of dividing the larger number by the smaller number until the remainder becomes `0`. The last non-zero remainder is the GCD.
+
+### Why It Works: gcd(a, b) = gcd(b, a mod b)
+
+When you divide 'a' by 'b', you get a quotient 'q' and a remainder 'r' such that:
+
+
+a = b.q + r
+
+Any number $d$ that divides both 'a' and 'b' evenly must also divide their difference r = a - b.q . Conversely, any number that divides both 'b' and 'r' must also divide a = b.q + r. Because (a, b) and (b, r) share the exact same set of common divisors, their greatest common divisor is identical:
+
+
+gcd(a, b) = gcd(b, r)
+
+When $b$ eventually reaches `0`, every integer divides `0`, so the largest divisor of both 'a' and `0` is simply 'a' (gcd(a, 0) = a).
+
+---
+
+### Step-by-Step Trace: `gcd(48, 18)`
+
+```cpp
+while (b != 0) {
+    int rem = a % b;
+    a = b;
+    b = rem;
+}
+return a;
+
+```
+
+| Iteration | `a` (start) | `b` (start) | `rem = a % b` | New `a` | New `b` | Equivalent Math 		|
+| --- 	    | --- 	  | --- 	| --- 		| --- 	  | ---     | --- 	       		|
+| **1**     | `48`        | `18` 	| `48 % 18 = 12`| `18` 	  | `12`    | gcd(48, 18) = gcd(18, 12)	|
+| **2**     | `18`        | `12` 	| `18 % 12 = 6` | `12` 	  | `6`     | gcd(18, 12) = gcd(12, 6)  |
+| **3**     | `12`        |  `6` 	| `12 % 6 = 0`  | `6` 	  | `0`     | gcd(12, 6) =  gcd(6, 0)	|
+
+* **Loop terminates:** `b == 0`, so `while (b != 0)` ends.
+* **Result:** `return a;` returns **`6`**.
+
+*(Note: Even if `a < b` at the start—such as `gcd(18, 48)`—the first iteration computes `18 % 48 = 18` and swaps them into `(48, 18)` automatically, so you do not need to check which number is larger beforehand.)*
+
+For a visual walkthrough of how this division-and-remainder proof works step-by-step, watch [How to prove Euclid's Algorithm for GCD](https://www.youtube.com/watch?v=B5HKW99AvV0).

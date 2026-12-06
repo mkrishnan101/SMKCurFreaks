@@ -1,0 +1,35 @@
+sum of cube series of n natural numbers
+
+python
+=========
+# n = n(n+1)/2
+#==============
+n = int(input())
+
+# code here
+sum_ = (n * ( n+1))//2
+
+print(f"{sum_}")
+
+===================================
+class Solution:
+    #method1: using formula square of (N * (N+1)//2)
+    def sumOfSeriesF(self,N):
+        # code here
+        sum = (N * (N + 1)) // 2;
+        return sum * sum
+
+    def sumOfSeriesW(self,N):
+        # code here
+        sum = 0;
+        while N > 0:
+          sum = (N*N*N)+sum
+          N -= 1
+        return sum 
+
+if __name__ == "__main__":
+    sol = Solution()
+    # a = int(input("Enter first number: "))
+    a = 64
+    print(sol.sumOfSeriesF(a))
+    print(sol.sumOfSeriesW(a))

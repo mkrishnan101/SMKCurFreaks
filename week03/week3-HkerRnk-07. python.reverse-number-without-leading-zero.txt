@@ -1,0 +1,38 @@
+Given an integer n, find the absolute difference between sum of the squares of first n natural numbers and square of sum of first n natural numbers.
+
+Examples:
+
+Input: n = 2
+Output: 4 
+Explanation: abs|(12 + 22) - (1 + 2)2| = 4.
+Input: n = 3
+Output: 22
+Explanation: abs|(12 + 22 + 32) - (1 + 2 + 3)2| = 22.
+============================================================
+// even without the if condition the  solution works in first method,
+// it automatically drops zero
+===============================================================
+
+class Solution:
+  def reverseDigits(self, n):
+    rev = 0
+    while( n > 0):
+      rev = rev * 10 + n % 10
+      n = n//10
+    return rev
+
+if __name__ == "__main__":
+  sol = Solution()
+  # a = int(input("Enter first number: "))
+  a = 64
+  print(sol.reverseDigits(a))
+===============================================================
+class Solution:
+    def reverseDigits(self, n):
+        # Code here
+        x = 0
+        while n > 0:
+            if n % 10 > 0:
+                x = x * 10 + (n % 10)
+            n = n // 10
+        return x

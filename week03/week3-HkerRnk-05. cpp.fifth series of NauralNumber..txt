@@ -1,0 +1,32 @@
+//hex(power five) series of of n natural numbers
+
+
+#include <iostream>
+using namespace std;
+
+
+class Solution {
+  public:
+    int sumOfFifthPowers(int n) {
+    // code here
+    long sum=0;
+    while(n>0){
+        sum=(n*n*n*n*n) +sum;
+        n--;
+    }
+    return sum;
+    }
+};
+
+
+
+int main() {
+    Solution sol;
+    int a = 182;
+    cout << "Enter a number(1..N): ";
+    cin >> a;
+    cout << "Method:whileloop: \n\tThe hex series summation from 1 to "<< a << " is: " << sol.sumOfFifthPowers(a) << '\n';
+        return 0;
+}
+
+=============================================

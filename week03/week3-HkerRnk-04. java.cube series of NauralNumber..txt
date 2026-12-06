@@ -1,0 +1,24 @@
+import java.util.Scanner;
+
+class Solution {
+    long sumOfSeries(int n) {
+        long sum = 0;
+        while (n > 0) {
+            sum += (long) n * n * n;
+            n--;
+        }
+        return sum;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter a natural number 1...N: ");
+        int a = sc.nextInt();
+
+        Solution sol = new Solution();
+        System.out.println("Method1: While loop: sum of N Nat Num is : " + sol.sumOfSeries(a));
+        sc.close();
+    }
+}
